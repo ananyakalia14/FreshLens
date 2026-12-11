@@ -1,0 +1,31 @@
+{
+  "images": 2736,
+  "fit": 1641,
+  "calibration": 547,
+  "holdout": 548,
+  "label_counts": {
+    "orange:black_spot": 19,
+    "orange:canker": 78,
+    "orange:greening": 16,
+    "orange:healthy": 22,
+    "orange:scab": 15,
+    "other": 389,
+    "potato:bruise": 320,
+    "potato:dry_rot": 320,
+    "potato:healthy": 320,
+    "potato:scab": 52,
+    "potato:scurf": 49,
+    "potato:soft_rot": 320,
+    "tomato:blossom_end_rot": 174,
+    "tomato:healthy": 393,
+    "tomato:sunburn": 49,
+    "tomato:bacterial_spot": 85,
+    "tomato:catface": 55,
+    "tomato:pest_damage": 60
+  },
+  "holdout_accuracy": 0.8941605839416058,
+  "holdout_balanced_accuracy": 0.8245073448144155,
+  "accepted_holdout": 424,
+  "accepted_accuracy": 0.9316037735849056,
+  "notes": "Split grouped by approximate image similarity and neighbouring capture filenames in the West Java dataset. Independent retail performance is unknown."
+}

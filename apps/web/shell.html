@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ffe8">
+  <meta name="description" content="Batch-level produce monitoring and retail interventions.">
+  <title>FreshLens | Fresh retail intelligence</title>
+  <link rel="icon" href="/fresh/icon.png" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/fresh/style.css">
+  <script type="module" src="/fresh/ui.js"></script>
+</head>
+<body>
+  <div id="app" aria-busy="true"><div class="boot boot--loading" role="status">
+    <div class="boot-brand">
+      <img src="/fresh/logo.png" width="128" height="128" alt="FreshLens" fetchpriority="high">
+    </div>
+    <div class="loader-stage" aria-hidden="true">
+      <div class="loader-orbit">
+        <div class="loader-item" style="--i:0">
+          <svg viewBox="0 0 80 80" class="loader-svg">
+            <path d="M37 22c-2-9-9-14-14-14 3 6 6 11 9 15z" fill="#77c043"/>
+            <path d="M43 22c2-10 9-15 14-15-3 7-6 12-9 16z" fill="#92d653"/>
+            <path d="M40 23c0-10 3-17 0-20-3 3-3 11-1 20z" fill="#5da931"/>
+            <ellipse cx="40" cy="46" rx="22" ry="23" fill="#e67e22"/>
+            <path d="M40 23c-10 2-17 12-17 23s7 21 17 23c-6-4-9-13-9-23s3-19 9-23z" fill="#f39c12"/>
+            <path d="M40 23c6 4 9 13 9 23s-3 19-9 23c10-2 17-12 17-23s-7-21-17-23z" fill="#d35400" opacity=".45"/>
+            <path d="M36 69l-2 5m6-5v6m4-6l2 5" stroke="#8d6e63" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="loader-shadow" style="--i:0"></div>
+
+        <div class="loader-item" style="--i:1">
+          <svg viewBox="0 0 80 80" class="loader-svg">
+            <path d="M40 22c0-7 2-12 6-15" stroke="#6d4c41" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M42 18c8-9 21-8 23 0-7 5-16 6-23 0z" fill="#8bc34a"/>
+            <path d="M40 25c-8-5-22-2-24 12-2 15 9 32 19 32 3 0 4-2 5-2s2 2 5 2c10 0 21-17 19-32-2-14-16-17-24-12z" fill="#ef4444"/>
+            <path d="M25 32c-4 5-4 13-2 19" stroke="#fca5a5" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="loader-shadow" style="--i:1"></div>
+
+        <div class="loader-item" style="--i:2">
+          <svg viewBox="0 0 80 80" class="loader-svg">
+            <rect x="24" y="25" width="32" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M29 25l4-10h14l4 10z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="31" y="10" width="18" height="6" rx="2.5" fill="#38bdf8"/>
+            <rect x="25" y="40" width="30" height="16" fill="#38bdf8"/>
+            <text x="40" y="51" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff" font-family="Manrope,sans-serif">MILK</text>
+          </svg>
+        </div>
+        <div class="loader-shadow" style="--i:2"></div>
+
+        <div class="loader-item" style="--i:3">
+          <svg viewBox="0 0 80 80" class="loader-svg">
+            <circle cx="28" cy="34" r="9" fill="#ef4444"/>
+            <circle cx="42" cy="31" r="10" fill="#f59e0b"/>
+            <rect x="49" y="21" width="11" height="18" rx="3" fill="#38bdf8"/>
+            <path d="M16 36h48l-6 27c-1 4-4 6-8 6H30c-4 0-7-2-8-6z" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <path d="M25 44v16m10-16v16m10-16v16m10-16v16" stroke="#d97706" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <rect x="13" y="33" width="54" height="7" rx="3.5" fill="#2b5d37"/>
+          </svg>
+        </div>
+        <div class="loader-shadow" style="--i:3"></div>
+
+        <div class="loader-item" style="--i:4">
+          <svg viewBox="0 0 80 80" class="loader-svg">
+            <g transform="rotate(-24 40 40)">
+              <rect x="29" y="12" width="22" height="56" rx="11" fill="#f59e0b"/>
+              <path d="M33 25l14-4m-14 14l14-4m-14 14l14-4m-14 14l14-4" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="loader-shadow" style="--i:4"></div>
+
+        <div class="loader-item" style="--i:5">
+          <svg viewBox="0 0 80 80" class="loader-svg">
+            <path d="M24 25h32l-4 40c0 3-3 5-6 5H34c-3 0-6-2-6-5z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <path d="M26 37h28l-2 17H28z" fill="#b45309" opacity=".75"/>
+            <rect x="20" y="19" width="40" height="7" rx="3" fill="#78350f"/>
+            <path d="M26 19l3-6h22l3 6z" fill="#92400e"/>
+          </svg>
+        </div>
+        <div class="loader-shadow" style="--i:5"></div>
+      </div>
+    </div>
+    <span class="boot-progress" aria-hidden="true"></span>
+    <span>Loading your retail workspace…</span>
+  </div></div>
+  <noscript>FreshLens requires JavaScript for the dashboard and camera workflow.</noscript>
+</body>
+</html>

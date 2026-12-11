@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6eb">
+  <meta name="description" content="Scan an orange, potato or tomato for visible signs of supported diseases and disorders.">
+  <title>FreshLens · Produce disease scanner</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/scanner.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FreshLens home"><img class="brand-logo" src="/assets/logo.png" width="60" height="60" alt="FreshLens logo"><span>FreshLens</span></a>
+    <a class="back-ops" href="/#overview" id="back-ops">← Operations &amp; Batches</a>
+  </header>
+  <script>
+    if (window.self !== window.top) {
+      document.querySelector('.topbar').hidden = true;
+      document.getElementById('back-ops').hidden = true;
+      document.documentElement.style.background = 'transparent';
+      document.body.style.background = 'transparent';
+      document.body.style.overflow = 'hidden';
+      const syncHeight = () => {
+        const frame = window.parent?.document?.getElementById('vision-frame');
+        if (frame) frame.style.height = document.documentElement.scrollHeight + 'px';
+      };
+      window.addEventListener('load', syncHeight);
+      if ('ResizeObserver' in window) new ResizeObserver(syncHeight).observe(document.documentElement);
+    }
+    const previewEl = document.getElementById('photo-preview');
+    if (previewEl && 'MutationObserver' in window) {
+      const syncScanLayout = () => document.body.classList.toggle('has-scan', !previewEl.hidden);
+      new MutationObserver(syncScanLayout).observe(previewEl, { attributes: true, attributeFilter: ['hidden'] });
+      syncScanLayout();
+    }
+  </script>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Vision Scanner</h1>
+      <p class="intro-text">Screen any vegetable or fruit for disease, tray counts, and shelf-life estimates.</p>
+      <div class="hero-photo">
+        <img src="/assets/market-produce.webp" alt="" width="1050" height="700" fetchpriority="high">
+      </div>
+    </section>
+    <section class="scanner" aria-labelledby="scan-title">
+      <div class="scanner-left">
+      <div class="card-heading">
+        <h2 id="scan-title">Scan produce</h2>
+        <p>Photograph any vegetable or fruit (tomato, potato, orange, onion, banana, leafy greens, and 25+ more). For group scans, spread out the produce so each item is visible.</p>
+      </div>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <input id="mobile-camera" type="file" accept="image/*" capture="environment" hidden>
+      <div id="drop" class="drop" role="group" aria-label="Photo upload and preview">
+        <button class="drop-target" id="drop-target" type="button">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Drop a photo here</strong>
+          <span>or click to browse · JPG, PNG, WebP</span>
+        </button>
+        <img id="photo-preview" alt="Your uploaded produce photo" hidden>
+        <div id="regions" class="regions" role="group" aria-label="Produce boxes on photo" hidden></div>
+        <video id="video" autoplay playsinline muted aria-label="Live camera preview" hidden></video>
+      </div>
+      <div class="actions">
+        <button class="primary" id="upload" type="button">Upload photo</button>
+        <button class="secondary" id="camera" type="button">Take photo</button>
+        <button class="primary" id="capture" type="button" hidden>Capture photo</button>
+      </div>
+      <div class="scan-meta">
+        <button class="text-button" id="sample" type="button">Try a sample photo</button>
+        <span>Up to 12 MB</span>
+      </div>
+      <p id="scan-status" class="status" role="status"></p>
+      </div>
+      <div class="scanner-right">
+      <section id="stock-result" class="stock-result" aria-labelledby="stock-title" hidden>
+        <p class="eyebrow">Stock decision</p>
+        <h3 id="stock-title"></h3>
+        <p id="stock-note"></p>
+        <dl class="stock-metrics">
+          <div><dt>Visual shelf life</dt><dd id="shelf-days"></dd></div>
+          <div><dt>Disease screen</dt><dd id="disease-status"></dd></div>
+        </dl>
+        <p id="stock-context" class="stock-context"></p>
+        <div id="daily-guidance" class="daily-guidance" hidden>
+          <p id="daily-tip"></p>
+          <p id="storage-tip" class="stock-context"></p>
+        </div>
+      </section>
+      <section class="result" id="result" aria-labelledby="result-title" hidden>
+        <p class="eyebrow" id="result-type"></p>
+        <h3 id="result-title"></h3>
+        <div id="score" class="score" hidden>
+          <div><span>Model match score</span><strong id="score-value"></strong></div>
+          <meter id="score-meter" min="0" max="100" value="0" aria-label="Model match score"></meter>
+        </div>
+        <p id="result-note"></p>
+      </section>
+      <section class="result tray-result" id="tray-result" aria-labelledby="tray-title" hidden>
+        <p class="eyebrow">Item scan</p>
+        <h3 id="tray-title"></h3>
+        <p id="tray-summary"></p>
+        <div id="tray-items" class="tray-items" aria-label="Select a produce item" role="group"></div>
+        <div id="tray-selection" class="tray-selection" aria-live="polite">
+          <strong id="tray-item-title"></strong>
+          <p id="tray-item-note"></p>
+        </div>
+      </section>
+      <details class="spectral" id="stock-settings" hidden>
+        <summary>Storage and time since arrival</summary>
+        <form id="storage-form" class="storage-form">
+          <label>Recent storage<select id="storage" name="storage">
+            <option value="room">Room temperature</option>
+            <option value="shade">Outdoor shade</option>
+            <option value="sun">Direct sun</option>
+            <option value="cold">Refrigerated</option>
+            <option value="cool" hidden>Cool, dark storage (about 7°C)</option>
+          </select></label>
+          <label>Hours since arrival<input id="hours" name="hours" type="number" min="0" max="2160" step="any" value="0" required></label>
+          <button class="secondary" type="submit">Update estimate</button>
+        </form>
+      </details>
+      <details id="spectral" class="spectral">
+        <summary>BioVision infrared</summary>
+        <p>Compare a real paired NIR capture or view a simulation from the colour photo. Infrared previews are separate from the disease score.</p>
+        <input type="file" id="nir-file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="spectral-actions">
+          <button id="nir-upload" class="secondary" type="button" disabled>Attach paired NIR</button>
+          <button id="simulate" class="text-button" type="button" disabled>Preview simulated NIR</button>
+        </div>
+        <p id="nir-status" class="status" role="status"></p>
+        <figure id="nir-figure" hidden>
+          <img id="nir-image" alt="Simulated near-infrared style preview">
+          <figcaption>Simulated NIR · generated from RGB</figcaption>
+        </figure>
+      </details>
+      </div>
+    </section>
+  </main>
+  <footer>Visual screening only. Confirm suspected disease before acting.</footer>
+</body>
+</html>

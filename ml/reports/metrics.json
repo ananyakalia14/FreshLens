@@ -1,0 +1,37 @@
+{
+  "id": "metrics",
+  "reportType": "evaluation-status",
+  "trained": false,
+  "dataset": null,
+  "validationStatus": "not_run",
+  "target": "days until the first recorded sign of visible spoilage",
+  "sampleCount": 0,
+  "groupCount": 0,
+  "metrics": {
+    "maeDays": null,
+    "leadTimeDays": null,
+    "riskPrecision": null,
+    "riskRecall": null,
+    "intervalCoverage": null
+  },
+  "ablations": [
+    {
+      "name": "Single RGB image",
+      "status": "not_run"
+    },
+    {
+      "name": "Temporal RGB",
+      "status": "not_run"
+    },
+    {
+      "name": "Temporal RGB + cold chain",
+      "status": "not_run"
+    }
+  ],
+  "internalQuality": {
+    "status": "not_run",
+    "measurements": []
+  },
+  "reason": "No verified, labelled longitudinal specimen dataset was available to train and validate these estimates.",
+  "model": "Visible-quality heuristic demo-1.0"
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trained forecast | FreshLens</title>
+  <link rel="icon" href="/fresh/icon.png">
+  <link rel="stylesheet" href="/fresh/style.css">
+  <link rel="stylesheet" href="/fresh/trained.css">
+  <script src="/fresh/trained.js" type="module"></script>
+</head>
+<body>
+<main class="trained-page stack">
+  <a href="/#lab">← Model Lab</a>
+  <section class="card pad stack">
+    <header>
+      <img src="/fresh/logo.png" width="64" height="64" alt="FreshLens">
+      <h1>Trained forecast</h1>
+      <p>Estimate days until FruitLife’s visible-quality stage 2 from a calibrated follow-up scan. The form starts with a real study example.</p>
+    </header>
+    <form id="forecast-form" class="stack">
+      <div class="measurement-grid">
+        <label>Fruit and storage <select name="combination" required></select></label>
+        <label>Hours since first scan <input name="elapsed_hours" type="number" min="0" step="any" required></label>
+        <label>CIELAB L* <input name="fruit_L" type="number" min="0" max="100" step="any" required></label>
+        <label>CIELAB a* <input name="fruit_a" type="number" step="any" required></label>
+        <label>CIELAB b* <input name="fruit_b" type="number" step="any" required></label>
+        <label>Projected area (cm²) <input name="area_cm2_raw" type="number" min="0" step="any" required></label>
+      </div>
+      <div class="forecast-actions">
+        <button class="btn primary" type="submit" disabled>Run prediction</button>
+        <button class="btn secondary" type="button" id="reset-example" disabled>Load study example</button>
+      </div>
+    </form>
+    <p id="forecast-status" role="status">Loading calibrated-input model…</p>
+  </section>
+  <section class="card pad stack">
+    <h2>Benchmarks</h2>
+    <p id="benchmark-summary"></p>
+    <p class="muted">Forecast interval coverage and ordinary phone-camera accuracy require independent validation.</p>
+    <p><a href="https://doi.org/10.5281/zenodo.23859086">FruitLife dataset</a></p>
+  </section>
+</main>
+</body>
+</html>

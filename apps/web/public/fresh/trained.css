@@ -1,0 +1,8 @@
+.trained-page { width: min(100% - 2rem, 48rem); margin: 2rem auto; }
+.trained-page header img { border-radius: 1rem; }
+.trained-page header h1 { margin: .65rem 0; }
+.measurement-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+.measurement-grid label { display: grid; gap: .35rem; }
+.measurement-grid :is(input, select) { width: 100%; padding: .6rem; }
+.forecast-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+#forecast-status { min-height: 1.5rem; font-weight: 650; }

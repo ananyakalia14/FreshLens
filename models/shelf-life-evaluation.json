@@ -1,0 +1,67 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.23859086",
+  "pretraining": "https://huggingface.co/Piyu12/fruit-veg-freshness-mobilenetv2",
+  "backbone": "mobilenet",
+  "specimens": 48,
+  "frames": 1780,
+  "development_specimens": 40,
+  "reserved_specimens": [
+    "apple_04",
+    "apricot_04",
+    "banana_04",
+    "blackplum_04",
+    "fig_04",
+    "grape_04",
+    "nectar_04",
+    "tomato_04"
+  ],
+  "deployed": "photo",
+  "evaluation": {
+    "metadata": {
+      "nested_pre_mae_days": 0.6559430653549689,
+      "nested_all_mae_days": 0.28632542856298,
+      "reserved_pre_mae_days": 0.8318585768119232,
+      "reserved_all_mae_days": 0.45091138857558577,
+      "alpha": 30,
+      "target_transform": "log",
+      "post_weight": 0.2
+    },
+    "photo": {
+      "nested_pre_mae_days": 0.6586116179957369,
+      "nested_all_mae_days": 0.20363978480468833,
+      "reserved_pre_mae_days": 0.6890478755915955,
+      "reserved_all_mae_days": 0.3324771843901696,
+      "alpha": 3,
+      "target_transform": "log",
+      "post_weight": 0.2,
+      "reserved_stage_balanced_accuracy": 0.9327996160856722
+    }
+  },
+  "range_half_width_days": 2.3858584173319204,
+  "target": "Days until first consensus visible-quality stage 2",
+  "encoder_comparison": {
+    "criterion": "Lower grouped pre-transition error among image encoders",
+    "image_encoders": {
+      "MobileNetV2": {
+        "nested_pre_mae_days": 0.6586116179957369,
+        "nested_all_mae_days": 0.20363978480468833,
+        "reserved_pre_mae_days": 0.6890478755915955,
+        "reserved_all_mae_days": 0.3324771843901696,
+        "alpha": 3,
+        "target_transform": "log",
+        "post_weight": 0.2,
+        "reserved_stage_balanced_accuracy": 0.9327996160856722
+      },
+      "ResNet-50": {
+        "nested_pre_mae_days": 0.7284480325412368,
+        "nested_all_mae_days": 0.24196906717853445,
+        "reserved_pre_mae_days": 0.7994501807102271,
+        "reserved_all_mae_days": 0.3467717694300589,
+        "alpha": 30,
+        "target_transform": "log",
+        "post_weight": 1.0,
+        "reserved_stage_balanced_accuracy": 0.933765548288537
+      }
+    }
+  }
+}
